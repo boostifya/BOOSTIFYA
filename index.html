@@ -13,8 +13,7 @@
   <link rel="icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="apple-touch-icon" href="logo.jpeg" />
-
-  <!-- Google Fonts: Cairo -->
+<!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -471,7 +470,7 @@
     const ADMIN_EMAIL = "moelsayed.1001350@gmail.com";
     const SUPPORT_WA = "201070541011";
     const VDOCIPHER_WORKER_URL = "https://vdo.boostifya.workers.dev/";
-    const GRADES = ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"];
+const GRADES = ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"];
 
     const DEFAULT_SUBJECTS = [
       { name: "اللغة العربية", icon: "fa-book-open", color: "from-emerald-500 to-teal-600" },
@@ -624,6 +623,7 @@
 
     function detectVideoSource(url) {
       if (!url) return { type: 'none', src: '' };
+      const trimmed = url.trim();
       if (/^(vdo|vdocipher):/i.test(trimmed)) {
         return { type: 'vdocipher', id: trimmed.replace(/^(vdo|vdocipher):/i, '').trim(), src: '' };
       }
@@ -3433,6 +3433,15 @@
     window.handleRegister = handleRegister;
     window.handleLogout = handleLogout;
     window.copyText = copyText;
+
+    window.addEventListener('error', (ev) => {
+      if (ev && ev.message && ev.message.includes('rpZE')) return;
+      const main = document.getElementById('appMain');
+      if (main && main.textContent.includes('جاري تحميل منصة BOOSTIFYA')) {
+        main.innerHTML = `<div class="max-w-lg mx-auto my-12 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-rose-200 text-center space-y-3"><h2 class="font-black text-rose-600">تعذر إكمال التحميل</h2><p class="text-xs text-slate-500">${(ev.message || 'خطأ غير متوقع')}</p><button onclick="location.reload()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">إعادة التحميل</button></div>`;
+      }
+    });
+    
   </script>
 </body>
 </html>
