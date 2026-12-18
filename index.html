@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOOSTIFYA | منصة بوستيفايا التعليمية للثانوية العامة</title>
-<link rel="icon" type="image/png" href="logo.jpeg">
 
   <!-- SEO & OpenGraph -->
   <meta name="description" content="منصة BOOSTIFYA التعليمية للثانوية العامة — المواد الدراسية، نخبة المدرسين، باقات الحصص، المحاضرات المتكاملة، الواجبات والامتحانات التفاعلية، ومشغل فيديو محمي." />
@@ -98,10 +97,15 @@
 
         <!-- Custom BOOSTIFYA Swirl-B Logo -->
         <button onclick="navigateTo('subjects')" class="flex items-center gap-3 text-right group focus:outline-none">
-                  <div class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center p-1 shadow-sm group-hover:scale-105 transition-transform border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <img src="new-logo.jpeg" alt="BOOSTIFYA" class="w-full h-full object-contain rounded-xl" />
+          <div class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 120 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M36 16H64C81 16 92 26 92 42C92 52 86 60 77 64C92 69 102 82 102 98C102 120 84 134 60 134C36 134 18 117 18 95C18 75 34 61 54 61C71 61 84 73 84 89C84 103 73 113 59 113C47 113 38 104 38 93C38 84 45 77 54 77C61 77 67 82 67 89"
+                    stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
+                    class="text-slate-950 dark:text-white"/>
+              <path d="M36 16V62" stroke="currentColor" stroke-width="14" stroke-linecap="round" class="text-slate-950 dark:text-white"/>
+              <path d="M36 36H60C67 36 72 39 72 44C72 49 67 52 60 52H36" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-indigo-600 dark:text-cyan-400"/>
+            </svg>
           </div>
-
           <div class="flex flex-col leading-tight">
             <span class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white">BOOSTIFYA</span>
             <span class="text-[11px] font-bold text-indigo-600 dark:text-cyan-400">منصة الثانوية العامة</span>
@@ -469,6 +473,7 @@
 
     const ADMIN_EMAIL = "moelsayed.1001350@gmail.com";
     const SUPPORT_WA = "201070541011";
+    const VDOCIPHER_WORKER_URL = "https://boostifya-vdo.boostifya.workers.dev/";
     const GRADES = ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"];
 
     const DEFAULT_SUBJECTS = [
@@ -622,17 +627,22 @@
 
     function detectVideoSource(url) {
       if (!url) return { type: 'none', src: '' };
-      const ytId = extractYouTubeId(url);
+      const trimmed = url.trim();
+      if (/^(vdo|vdocipher):/i.test(trimmed)) {
+        const vdoId = trimmed.replace(/^(vdo|vdocipher):/i, '').trim();
+        return { type: 'vdocipher', id: vdoId, src: '' };
+      }
+      const ytId = extractYouTubeId(trimmed);
       if (ytId) return { type: 'youtube', id: ytId, src: `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1` };
-      const gdId = extractGoogleDriveId(url);
+      const gdId = extractGoogleDriveId(trimmed);
       if (gdId) return {
         type: 'gdrive',
         id: gdId,
         src: `https://drive.google.com/file/d/${gdId}/preview`,
         streamSrc: `https://drive.google.com/uc?export=download&id=${gdId}`
       };
-      if (url.startsWith('idb://')) return { type: 'idb', src: url };
-      return { type: 'mp4', src: url };
+      if (trimmed.startsWith('idb://')) return { type: 'idb', src: trimmed };
+      return { type: 'mp4', src: trimmed };
     }
 
     // ==================== CLIENT-SIDE IMAGE COMPRESSOR ====================
@@ -935,7 +945,7 @@
         .sort((a, b) => (Number(a.orderIndex) || 1) - (Number(b.orderIndex) || 1));
     }
 
-    function isLectureLockedByPreviousHomework(lecture) {
+    function isLecturpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(lecture) {
       if (isAdmin()) return false;
       const siblings = getSiblingLecturesSorted(lecture);
       const idx = siblings.findIndex(l => l.id === lecture.id);
@@ -1164,7 +1174,7 @@
           window.openPaymentModal(lec.packageId ? 'package' : 'lecture', lec.packageId || lec.id);
           return;
         }
-        if (isLectureLockedByPreviousHomework(lec)) {
+        if (isLecturpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(lec)) {
           showToast('🔒 لا يمكنك دخول المحاضرة التالية قبل إنهاء واجب وامتحان المحاضرة السابقة بالكامل', 'warning');
           return;
         }
@@ -1297,7 +1307,7 @@
       }
 
       if (state.currentView === 'admin' && isAdmin()) { main.innerHTML = renderAdminView(); return; }
-      if (state.currentView === 'student-dashboard') { main.innerHTML = renderStudentDashboardView(); return; }
+      if (state.currentView === 'student-dashboard') { main.innerHTML = rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(); return; }
       if (state.currentView === 'my-courses') { main.innerHTML = renderMyCoursesView(); return; }
       if (state.currentView === 'lecture-content') {
         main.innerHTML = renderLectureContentView();
@@ -1305,7 +1315,7 @@
         return;
       }
       if (state.currentView === 'teacher-profile') { main.innerHTML = renderTeacherProfileView(); return; }
-      if (state.currentView === 'subject-teachers') { main.innerHTML = renderSubjectTeachersView(); return; }
+      if (state.currentView === 'subject-teachers') { main.innerHTML = rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(); return; }
       main.innerHTML = renderSubjectsHubView();
     }
 
@@ -1436,7 +1446,7 @@
     }
 
     // ==================== VIEW 2: SUBJECT TEACHERS ====================
-    function renderSubjectTeachersView() {
+    function rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63() {
       const subjectName = state.selectedSubjectName || '';
       const teachers = state.teachers.filter(t => {
         const subMatch = t.subject === subjectName;
@@ -1607,7 +1617,7 @@
                             ${pkgLectures.length === 0
                               ? `<p class="text-xs text-slate-400 text-center py-2">لم يتم إضافة محاضرات داخل هذه الباقة بعد.</p>`
                               : pkgLectures.map((lec, idx) => {
-                                  const lockedByPrev = unlocked && isLectureLockedByPreviousHomework(lec);
+                                  const lockedByPrev = unlocked && isLecturpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(lec);
                                   const itemsCount = (lec.items || []).length;
                                   return `
                                     <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1658,7 +1668,7 @@
 
     function renderIndividualLectureCard(l) {
       const paidUnlocked = isLecturePaidUnlocked(l);
-      const lockedByPrev = paidUnlocked && isLectureLockedByPreviousHomework(l);
+      const lockedByPrev = paidUnlocked && isLecturpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(l);
       const price = Number(l.price) || 0;
       const itemsCount = (l.items || []).length;
       return `
@@ -1806,7 +1816,12 @@
             <!-- PROTECTED PLAYER WRAPPER -->
             <div id="playerWrapper" oncontextmenu="return false;" class="rounded-3xl overflow-hidden bg-black shadow-2xl border border-slate-800 select-none">
               <div id="videoStage" class="relative w-full aspect-video bg-black overflow-hidden">
-                ${srcInfo.type === 'youtube' ? `
+                ${srcInfo.type === 'vdocipher' ? `
+                  <div id="vdoCipherContainer" class="w-full h-full flex flex-col items-center justify-center bg-slate-950 text-white gap-3 p-4 text-center">
+                    <div class="w-10 h-10 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-300">جاري تجهيز مشغل VdoCipher المحمي...</p>
+                  </div>
+                ` : srcInfo.type === 'youtube' ? `
                   <iframe id="ytIframe" class="w-full h-full"
                           src="${srcInfo.src}"
                           referrerpolicy="strict-origin-when-cross-origin"
@@ -1824,11 +1839,12 @@
                   <div onclick="window.playerTogglePlay()" oncontextmenu="return false;" class="absolute inset-0 z-30 bg-transparent cursor-pointer"></div>
                 `}
 
+                ${srcInfo.type !== 'vdocipher' ? `
                 <!-- MOVING ANTI-PIRACY WATERMARK -->
                 <div id="studentWatermark" class="watermark-overlay top-6 left-6 bg-black/55 backdrop-blur-[2px] border border-white/20 px-3.5 py-1.5 rounded-xl text-white/95 font-mono text-xs sm:text-sm font-extrabold">
                   <div><i class="fa-solid fa-shield text-cyan-400 ml-1"></i>${wmCode}</div>
                   ${wmPhone ? `<div class="text-[10px] text-white/80">${wmPhone}</div>` : ''}
-                </div>
+                </div>` : ''}
               </div>
 
               <!-- CONTROLS BAR -->
@@ -2068,6 +2084,10 @@
       watermarkTimer = setInterval(moveWM, 4000);
 
       const srcInfo = detectVideoSource(item.videoUrl);
+      if (srcInfo.type === 'vdocipher') {
+        window.loadVdoCipherPlayer(srcInfo.id);
+        return;
+      }
       if (srcInfo.type === 'mp4' || srcInfo.type === 'idb' || (srcInfo.type === 'gdrive' && state.driveMode === 'stream')) {
         const vid = document.getElementById('html5VideoEl');
         if (!vid) return;
@@ -2099,6 +2119,45 @@
       }
     }
 
+    window.loadVdoCipherPlayer = async (videoId) => {
+      const container = document.getElementById('vdoCipherContainer');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="w-10 h-10 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs sm:text-sm font-bold text-slate-300">جاري تجهيز مشغل VdoCipher المحمي...</p>
+      `;
+      try {
+        const res = await fetch(VDOCIPHER_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            videoId,
+            studentCode: state.profile ? state.profile.code : 'BOOSTIFYA',
+            studentPhone: state.profile ? state.profile.phone : ''
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.otp || !data.playbackInfo) {
+          throw new Error(data.message || data.error || 'تعذر الحصول على تصريح التشغيل من VdoCipher');
+        }
+        container.innerHTML = `
+          <iframe
+            src="https://player.vdocipher.com/v2/?otp=${encodeURIComponent(data.otp)}&playbackInfo=${encodeURIComponent(data.playbackInfo)}"
+            style="border:0; width:100%; height:100%;"
+            allow="encrypted-media"
+            allowfullscreen="true">
+          </iframe>
+        `;
+      } catch (err) {
+        container.innerHTML = `
+          <i class="fa-solid fa-triangle-exclamation text-3xl text-amber-400"></i>
+          <p class="text-xs sm:text-sm font-bold text-rose-400">${err.message || 'تعذر تشغيل الفيديو'}</p>
+          <button onclick="window.loadVdoCipherPlayer('${videoId}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">
+            إعادة المحاولة
+          </button>
+        `;
+      }
+    };
     window.toggleDriveMode = (mode) => {
       state.driveMode = mode;
       renderApp();
@@ -2282,7 +2341,7 @@
     };
 
     // ==================== VIEW 5: STUDENT DASHBOARD ("لوحتي ودرجاتي") ====================
-    function renderStudentDashboardView() {
+    function rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63() {
       const p = state.profile;
       const stats = getStudentWatchStats(p);
       const hwSubs = state.mySubmissions.filter(s => s.itemType === 'homework');
@@ -2425,7 +2484,7 @@
                         </div>
                         <div class="space-y-2">
                           ${lecs.map((l, i) => {
-                            const lockedPrev = isLectureLockedByPreviousHomework(l);
+                            const lockedPrev = isLecturpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(l);
                             return `
                               <button onclick="navigateTo('lecture-content', '${l.id}')" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 flex items-center justify-between text-xs font-bold transition">
                                 <span class="truncate">${i + 1}. ${l.title}</span>
