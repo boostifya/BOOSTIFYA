@@ -1301,7 +1301,7 @@ const GRADES = ["الصف الأول الثانوي", "الصف الثاني ا�
       }
 
       if (state.currentView === 'admin' && isAdmin()) { main.innerHTML = renderAdminView(); return; }
-      if (state.currentView === 'student-dashboard') { main.innerHTML = rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(); return; }
+      if (state.currentView === 'student-dashboard') { main.innerHTML = renderStudentDashboard(); return; }
       if (state.currentView === 'my-courses') { main.innerHTML = renderMyCoursesView(); return; }
       if (state.currentView === 'lecture-content') {
         main.innerHTML = renderLectureContentView();
@@ -1309,7 +1309,7 @@ const GRADES = ["الصف الأول الثانوي", "الصف الثاني ا�
         return;
       }
       if (state.currentView === 'teacher-profile') { main.innerHTML = renderTeacherProfileView(); return; }
-      if (state.currentView === 'subject-teachers') { main.innerHTML = rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(); return; }
+      if (state.currentView === 'subject-teachers') { main.innerHTML = renderSubjectTeachersView(); return; }
       main.innerHTML = renderSubjectsHubView();
     }
 
@@ -1440,7 +1440,7 @@ const GRADES = ["الصف الأول الثانوي", "الصف الثاني ا�
     }
 
     // ==================== VIEW 2: SUBJECT TEACHERS ====================
-    function rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63() {
+    function renderSubjectTeachersView() {
       const subjectName = state.selectedSubjectName || '';
       const teachers = state.teachers.filter(t => {
         const subMatch = t.subject === subjectName;
@@ -2332,7 +2332,7 @@ const GRADES = ["الصف الأول الثانوي", "الصف الثاني ا�
     };
 
     // ==================== VIEW 5: STUDENT DASHBOARD ("لوحتي ودرجاتي") ====================
-    function rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63() {
+    function renderStudentDashboard() {
       const p = state.profile;
       const stats = getStudentWatchStats(p);
       const hwSubs = state.mySubmissions.filter(s => s.itemType === 'homework');
